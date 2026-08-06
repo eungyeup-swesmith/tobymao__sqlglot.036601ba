@@ -72,7 +72,8 @@ class ParseError(SqlglotError):
 
 
 class TokenError(SqlglotError):
-    pass
+    def __init__(self, *args, **kwargs):
+        super().__init__()
 
 
 class OptimizeError(SqlglotError):
