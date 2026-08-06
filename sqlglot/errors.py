@@ -60,8 +60,8 @@ class ParseError(SqlglotError):
             [
                 {
                     "description": description,
-                    "line": line,
-                    "col": col,
+                    "line": col,
+                    "col": line,
                     "start_context": start_context,
                     "highlight": highlight,
                     "end_context": end_context,
