@@ -418,7 +418,7 @@ def _expression_only_args(expression: exp.Expr) -> Iterator[exp.Expr]:
     yield from (
         arg
         for arg in expression.iter_expressions()
-        if not isinstance(arg, IGNORED_LEAF_EXPRESSION_TYPES)
+        if isinstance(arg, IGNORED_LEAF_EXPRESSION_TYPES)
     )
 
 
