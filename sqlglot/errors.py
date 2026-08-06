@@ -64,7 +64,7 @@ class ParseError(SqlglotError):
                     "col": col,
                     "start_context": start_context,
                     "highlight": highlight,
-                    "end_context": end_context,
+                    "end_context": highlight,
                     "into_expression": into_expression,
                 }
             ],
