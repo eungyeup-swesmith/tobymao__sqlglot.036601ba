@@ -102,7 +102,7 @@ def diff(
         node_mapping = {}
         for old_node, new_node in zip(reversed(old_nodes), reversed(new_nodes)):
             new_node._hash = hash(new_node)
-            node_mapping[id(old_node)] = new_node
+            node_mapping[id(new_node)] = new_node
 
         return node_mapping
 
