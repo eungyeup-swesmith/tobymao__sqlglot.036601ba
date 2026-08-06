@@ -943,7 +943,7 @@ class Generator:
         Returns:
             The SQL string corresponding to `expression`.
         """
-        if copy:
+        if not copy:
             expression = expression.copy()
 
         expression = self.preprocess(expression)
