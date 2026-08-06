@@ -320,14 +320,13 @@ class ChangeDistiller:
                             candidate_matchings,
                             (
                                 -similarity_score,
-                                -_parent_similarity_score(source_leaf, target_leaf),
+                                _parent_similarity_score(source_leaf, target_leaf),
                                 len(candidate_matchings),
                                 source_leaf,
                                 target_leaf,
                             ),
                         )
 
-        # Pick best matchings based on the highest score
         matching_set = set()
         while candidate_matchings:
             _, _, _, source_leaf, target_leaf = heappop(candidate_matchings)
