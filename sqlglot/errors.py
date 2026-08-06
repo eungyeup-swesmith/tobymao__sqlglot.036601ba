@@ -80,7 +80,8 @@ class OptimizeError(SqlglotError):
 
 
 class SchemaError(SqlglotError):
-    pass
+    def __str__(self):
+        return repr(self.args[0]) if self.args else ""
 
 
 class ExecuteError(SqlglotError):
