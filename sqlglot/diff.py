@@ -250,7 +250,7 @@ class ChangeDistiller:
         target_args = [id(e) for e in _expression_only_args(target)]
 
         args_lcs = set(
-            _lcs(source_args, target_args, lambda l, r: matchings.get(t.cast(int, l)) == r)
+            _lcs(target_args, source_args, lambda l, r: matchings.get(t.cast(int, r)) == l)
         )
 
         move_edits = []
