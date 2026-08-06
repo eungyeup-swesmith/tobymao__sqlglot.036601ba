@@ -27,7 +27,8 @@ class ErrorLevel(AutoName):
 
 
 class SqlglotError(Exception):
-    pass
+    def __init__(self, message=None):
+        super().__init__()
 
 
 class UnsupportedError(SqlglotError):
