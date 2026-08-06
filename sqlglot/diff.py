@@ -375,8 +375,8 @@ def _get_expression_leaves(expression: exp.Expr) -> Iterator[exp.Expr]:
 
     for node in expression.iter_expressions():
         if not isinstance(node, IGNORED_LEAF_EXPRESSION_TYPES):
-            has_child_exprs = True
             yield from _get_expression_leaves(node)
+        has_child_exprs = True
 
     if not has_child_exprs:
         yield expression
