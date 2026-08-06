@@ -189,7 +189,7 @@ def transpile(
     Returns:
         The list of transpiled SQL statements.
     """
-    write = (read if write is None else write) if identity else write
+    write = (read if write is None else write) if not identity else write
     write = Dialect.get_or_raise(write)
     return [
         write.generate(expression, copy=False, **opts) if expression else ""
