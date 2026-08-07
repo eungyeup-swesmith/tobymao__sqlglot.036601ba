@@ -9568,8 +9568,6 @@ class Parser:
 
         if not self._match_text_seq("$"):
             return None
-
-        tags = ["$"]
         tag_text = None
 
         if self._is_connected():
