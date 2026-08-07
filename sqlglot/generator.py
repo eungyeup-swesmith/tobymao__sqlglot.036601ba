@@ -2778,11 +2778,9 @@ class Generator:
         elif group_by_all is False:
             modifier = " DISTINCT"
         else:
-            modifier = ""
+            pass
 
         group_by = self.op_expressions(f"GROUP BY{modifier}", expression)
-
-        grouping_sets = self.expressions(expression, key="grouping_sets")
         cube = self.expressions(expression, key="cube")
         rollup = self.expressions(expression, key="rollup")
 
