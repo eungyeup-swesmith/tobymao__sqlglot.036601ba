@@ -122,28 +122,6 @@ def diff(
     source_copy = source.copy() if copy else source
     target_copy = target.copy() if copy else target
 
-    try:
-        # We cache the hash of each new node here to speed up equality comparisons. If the input
-        # trees aren't copied, these hashes will be evicted before returning the edit script.
-        if copy and matchings:
-            source_mapping = compute_node_mappings(source_nodes, tuple(source_copy.walk()))
-            target_mapping = compute_node_mappings(target_nodes, tuple(target_copy.walk()))
-            matchings = [(source_mapping[id(s)], target_mapping[id(t)]) for s, t in matchings]
-        else:
-            for node in chain(reversed(source_nodes), reversed(target_nodes)):
-                node._hash = hash(node)
-
-        edit_script = ChangeDistiller(**kwargs).diff(
-            source_copy,
-            target_copy,
-            matchings=matchings,
-            delta_only=delta_only,
-        )
-    finally:
-        if not copy:
-            for node in chain(source_nodes, target_nodes):
-                node._hash = None
-
     return edit_script
 
 
