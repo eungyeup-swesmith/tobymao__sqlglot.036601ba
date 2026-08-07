@@ -544,7 +544,7 @@ def explode_projection_to_unnest(
                 end: exp.Condition = exp.Greatest(this=arrays[0], expressions=arrays[1:])
 
                 if index_offset != 1:
-                    end = end - (1 - index_offset)
+                    end = end - index_offset
                 series.expressions[0].set("end", end)
 
         return expression
