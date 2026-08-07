@@ -37,23 +37,6 @@ def optimize_joins(expression: E) -> E:
             else:
                 cross_joins.append((join.alias_or_name, join))
 
-        for name, join in cross_joins:
-            for dep in references.get(name, []):
-                on = dep.args["on"]
-
-                if isinstance(on, exp.Connector):
-                    if len(other_table_names(dep)) < 2:
-                        continue
-
-                    operator = type(on)
-                    for predicate in on.flatten():
-                        if name in exp.column_table_names(predicate):
-                            predicate.replace(exp.true())
-                            predicate = exp._combine(
-                                [join.args.get("on"), predicate], operator, copy=False
-                            )
-                            join.on(predicate, append=False, copy=False)
-
     expression = reorder_joins(expression)
     expression = normalize(expression)
     return expression
